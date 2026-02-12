@@ -1,40 +1,53 @@
-// Global Supabase client
-const supabase_url = "https://plwcsvntznpbvrvenywn.supabase.co";
-const supabase_key = "sb_publishable_svhPz5cNkPdeHwzTsdAQug_mC1zcBT8";
-const supabase = window.supabase.createClient(supabase_url, supabase_key);
+// 🔹 Put your own values here
+const supabaseUrl = "https://plwcsvntznpbvrvenywn.supabase.co";
+const supabaseKey = "sb_publishable_svhPz5cNkPdeHwzTsdAQug_mC1zcBT8";
 
-// Show/hide forms
-function showSignup() {
-    document.getElementById("signupForm").style.display = "block";
-    document.getElementById("loginForm").style.display = "none";
-}
-function showLogin() {
-    document.getElementById("signupForm").style.display = "none";
-    document.getElementById("loginForm").style.display = "block";
-}
+// use window.supabase from CDN
+const supa = window.supabase.createClient(supabaseUrl, supabaseKey);
 
-// Signup
-async function signUp() {
+// ================= SIGNUP =================
+window.signup = async function () {
     const email = document.getElementById("signupEmail").value.trim();
     const password = document.getElementById("signupPassword").value.trim();
 
-    if (!email || !password) return alert("Email and password required!");
+    if (!email || !password) {
+        alert("Please enter both email and password.");
+        return;
+    }
 
-    const { data, error } = await supabase.auth.signUp({ email, password });
-    if (error) return alert(error.message);
-    alert("Signup successful! Please login.");
-    showLogin();
+    const { data, error } = await supa.auth.signUp({ email, password });
+
+    if (error) {
+        alert(error.message);
+    } else {
+        alert("Signup Successful! Please confirm your email first.");
+        window.showLogin(); // switch to login form
+        console.log(data);
+    }
 }
 
-// Login
-async function login() {
+// ================= LOGIN =================
+window.login = async function () {
     const email = document.getElementById("loginEmail").value.trim();
     const password = document.getElementById("loginPassword").value.trim();
 
-    if (!email || !password) return alert("Email and password required!");
+    if (!email || !password) {
+        alert("Please enter both email and password.");
+        return;
+    }
 
-    const { data, error } = await supabase.auth.signInWithPassword({ email, password });
-    if (error) return alert(error.message);
-    alert("Login successful!");
-    window.location.href = "dashboard.html";
+    const { data, error } = await supa.auth.signInWithPassword({ email, password });
+
+    if (error) {
+        alert(error.message);
+        return;
+    }
+
+    if (!data.user) {
+        alert("Login failed: user not found or email not confirmed yet.");
+        return;
+    }
+
+    alert("Login Successful!");
+    window.location.href = "dashboard.html"; // redirect to task page
 }
