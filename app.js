@@ -1,4 +1,4 @@
-// 🔹 Put your own values here
+//  Put your own values here
 const supabaseUrl = "https://plwcsvntznpbvrvenywn.supabase.co";
 const supabaseKey = "sb_publishable_svhPz5cNkPdeHwzTsdAQug_mC1zcBT8";
 
